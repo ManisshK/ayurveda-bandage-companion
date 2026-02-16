@@ -72,12 +72,16 @@ const App: React.FC = () => {
       // Check for active session state
       const activeState = UserDataService.getActiveState(session.userId);
       if (activeState) {
+<<<<<<< HEAD
         // Restore state in both React state and state manager
+=======
+>>>>>>> 28e3c5cf46c00dee38bddd07f63426baadf675ad
         setCurrentState(activeState.state);
         setCurrentPlasterId(activeState.plasterId || '');
         setCurrentBodyArea(activeState.bodyArea || '');
         setCurrentMode(activeState.mode || null);
         setView('protocol');
+<<<<<<< HEAD
         
         // Synchronize state manager with restored state
         // Replay transitions to get state manager to the correct state
@@ -90,6 +94,8 @@ const App: React.FC = () => {
           stateManager.transitionTo(TherapyState.LIVE_SESSION);
         }
         // Add other states as needed
+=======
+>>>>>>> 28e3c5cf46c00dee38bddd07f63426baadf675ad
       }
     }
   }, []);
@@ -116,6 +122,7 @@ const App: React.FC = () => {
 
   // State transition helper
   const transitionTo = (newState: TherapyState): boolean => {
+<<<<<<< HEAD
     console.log('=== Transition Attempt ===');
     console.log('From state:', currentState);
     console.log('To state:', newState);
@@ -128,6 +135,13 @@ const App: React.FC = () => {
       return true;
     }
     console.error(`✗ Invalid state transition from ${stateManager.getCurrentState()} to ${newState}`);
+=======
+    if (stateManager.transitionTo(newState)) {
+      setCurrentState(newState);
+      return true;
+    }
+    console.error(`Invalid state transition from ${currentState} to ${newState}`);
+>>>>>>> 28e3c5cf46c00dee38bddd07f63426baadf675ad
     return false;
   };
 
@@ -139,6 +153,7 @@ const App: React.FC = () => {
 
   // Handler: Setup Complete
   const handleSetupComplete = (bodyArea: string, mode: TherapyMode) => {
+<<<<<<< HEAD
     console.log('handleSetupComplete called');
     console.log('Body Area:', bodyArea);
     console.log('Therapy Mode:', mode);
@@ -150,6 +165,11 @@ const App: React.FC = () => {
     console.log('Attempting transition to LIVE_SESSION');
     const success = transitionTo(TherapyState.LIVE_SESSION);
     console.log('Transition success:', success);
+=======
+    setCurrentBodyArea(bodyArea);
+    setCurrentMode(mode);
+    transitionTo(TherapyState.LIVE_SESSION);
+>>>>>>> 28e3c5cf46c00dee38bddd07f63426baadf675ad
   };
 
   // Handler: Session Complete
